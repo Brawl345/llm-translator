@@ -19,20 +19,20 @@ Completely coded by [Claude Code](https://www.anthropic.com/claude-code).
 3. Select a model from the dropdown
 4. Select any text on a webpage, right-click, and choose "Translate via LLM"
 
-## Build
-
-1. Clone the repository
-2. Install dependencies with `npm ci`
-3. Run `npm run dev` (Chrome) or `npm run dev:firefox` to launch a browser with HMR and the extension pre-loaded
-4. Run `npm run build` / `npm run build:firefox` for a production build into `.output/`
-5. Publish a release with `npm run release <version>`
-
 ## Development
 
-- `npm run build`: Production build
-- `npm run lint:types`: TypeScript type checking (`vue-tsc`)
-- `npm run lint:code`: Biome code linting
+```bash
+npm install
+npm run dev
+```
 
+`npm run dev:firefox` starts Firefox instead. `npm run check` runs type checks, Biome, the tests and `web-ext lint`.
+
+## Release
+
+Write the changes under `## Unreleased` in `CHANGES.md`, then run `npm run release -- <version>`. `npm run release -- --dry-run <version>` builds the packages into `output/` without committing anything.
+
+The release packs a CRX (signed with `public.pem`, which must never be regenerated because the Chrome extension ID derives from it) and an unsigned XPI, writes `updates.xml` and `updates.json`, pushes the commit and tag and creates a GitHub release with both files. Installed copies update through these manifests.
 
 ## Privacy
 

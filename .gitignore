@@ -3,11 +3,11 @@
 /.output
 /output
 /stats.html
-web-ext-artifacts/
-.idea/
-*.iml
 *.crx
 *.xpi
 *.pem
 .DS_Store
+web-ext-artifacts/
+.idea/
+*.iml
 TODO.md

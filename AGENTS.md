@@ -37,13 +37,13 @@ All Vue components use `<script setup>` and `<style scoped>`.
 
 **Storage**: Settings use `storage.defineItem` (`lib/settings.ts`). Do not rename keys so users do not lose their settings.
 
-## Commands:
+## Commands (npm + Node 22)
 
-- `npm run dev` / `npm run dev:firefox`: WXT dev with HMR (user runs manually).
-- `npm run build` / `npm run build:firefox`: production build into `.output/`.
-- `npm run zip` / `npm run zip:firefox`: store-ready zips.
-- `npm run lint:types`: `wxt prepare && vue-tsc --noEmit`.
-- `npm run lint:code`: Biome linting (`lint:code-fix` to autofix, `format` to format).
+- `npm run dev` / `dev:firefox`: dev build that opens a browser (`NO_OPEN=1` skips the launch)
+- `npm run build` / `build:firefox`: production builds → `.output/{chrome,firefox}`
+- `npm run check`: types, Biome, tests and `web-ext lint`; run it after every change
+- `npm run format`: format with Biome
+- `npm run release -- <version>`: release, see README
 
 ## Internationalization
 
