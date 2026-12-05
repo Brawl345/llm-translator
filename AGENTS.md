@@ -6,7 +6,7 @@ This file provides guidance to LLMs when working with code in this repository.
 
 Chrome/Firefox web extension that provides context menu translation using OpenAI's API. Features streaming responses,
 additional cultural context, and comprehensive internationalization. Built with **WXT** + **Vue 3** (TypeScript), linted
-and formatted with Biome.
+with Oxlint, formatted with Oxfmt.
 
 ## Architecture
 
@@ -41,8 +41,8 @@ All Vue components use `<script setup>` and `<style scoped>`.
 
 - `npm run dev` / `dev:firefox`: dev build that opens a browser (`NO_OPEN=1` skips the launch)
 - `npm run build` / `build:firefox`: production builds → `.output/{chrome,firefox}`
-- `npm run check`: types, Biome, tests and `web-ext lint`; run it after every change
-- `npm run format`: format with Biome
+- `npm run check`: types, Oxlint, Oxfmt check, tests and `web-ext lint`; run it after every change
+- `npm run format`: format with Oxfmt
 - `npm run release -- <version>`: release, see README
 
 ## Internationalization

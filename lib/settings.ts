@@ -31,21 +31,18 @@ export const modelItem = storage.defineItem<ModelSelection>('sync:model', {
 export const customModelItem = storage.defineItem<string>('sync:customModel', {
   fallback: '',
 });
-export const reasoningEffortItem = storage.defineItem<ReasoningEffort>(
-  'sync:reasoningEffort',
-  { fallback: DEFAULT_REASONING_EFFORT },
-);
-export const targetLanguageItem = storage.defineItem<string>(
-  'sync:targetLanguage',
-  { fallback: DEFAULT_TARGET_LANGUAGE },
-);
+export const reasoningEffortItem = storage.defineItem<ReasoningEffort>('sync:reasoningEffort', {
+  fallback: DEFAULT_REASONING_EFFORT,
+});
+export const targetLanguageItem = storage.defineItem<string>('sync:targetLanguage', {
+  fallback: DEFAULT_TARGET_LANGUAGE,
+});
 export const themeItem = storage.defineItem<ThemePreference>('sync:theme', {
   fallback: DEFAULT_THEME,
 });
-export const showMigrationNoticeItem = storage.defineItem<boolean>(
-  'local:showMigrationNotice',
-  { fallback: false },
-);
+export const showMigrationNoticeItem = storage.defineItem<boolean>('local:showMigrationNotice', {
+  fallback: false,
+});
 
 function resolveModel(model: unknown, customModel: unknown): string {
   if (model === CUSTOM_MODEL) {
@@ -56,14 +53,13 @@ function resolveModel(model: unknown, customModel: unknown): string {
 }
 
 export async function getSettings(): Promise<Settings> {
-  const [apiKey, model, customModel, reasoningEffort, targetLanguage] =
-    await Promise.all([
-      apiKeyItem.getValue(),
-      modelItem.getValue(),
-      customModelItem.getValue(),
-      reasoningEffortItem.getValue(),
-      targetLanguageItem.getValue(),
-    ]);
+  const [apiKey, model, customModel, reasoningEffort, targetLanguage] = await Promise.all([
+    apiKeyItem.getValue(),
+    modelItem.getValue(),
+    customModelItem.getValue(),
+    reasoningEffortItem.getValue(),
+    targetLanguageItem.getValue(),
+  ]);
 
   return {
     apiKey: typeof apiKey === 'string' ? apiKey : '',

@@ -8,10 +8,7 @@ const MODELS_URL = 'https://api.openai.com/v1/models';
 // Abort a stream when no data arrives for this long.
 const STREAM_IDLE_TIMEOUT_MS = 60_000;
 
-export type StreamCallback = (
-  chunk: string,
-  isComplete: boolean,
-) => void | Promise<void>;
+export type StreamCallback = (chunk: string, isComplete: boolean) => void | Promise<void>;
 
 export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
@@ -23,10 +20,7 @@ function validateInputLength(text: string, systemPrompt: string): void {
   if (totalChars > MAX_INPUT_CHARS) {
     const maxUserChars = MAX_INPUT_CHARS - systemPrompt.length;
     throw new Error(
-      t('textTooLongError', [
-        totalChars.toLocaleString(),
-        maxUserChars.toLocaleString(),
-      ]),
+      t('textTooLongError', [totalChars.toLocaleString(), maxUserChars.toLocaleString()]),
     );
   }
 }
@@ -52,16 +46,10 @@ async function streamChatCompletion(
   signal: AbortSignal,
 ): Promise<void> {
   const idleController = new AbortController();
-  let idleTimer = setTimeout(
-    () => idleController.abort(),
-    STREAM_IDLE_TIMEOUT_MS,
-  );
+  let idleTimer = setTimeout(() => idleController.abort(), STREAM_IDLE_TIMEOUT_MS);
   const resetIdleTimer = () => {
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(
-      () => idleController.abort(),
-      STREAM_IDLE_TIMEOUT_MS,
-    );
+    idleTimer = setTimeout(() => idleController.abort(), STREAM_IDLE_TIMEOUT_MS);
   };
 
   try {
@@ -84,8 +72,7 @@ async function streamChatCompletion(
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       const errorMessage =
-        errorData.error?.message ||
-        `HTTP ${response.status}: ${response.statusText}`;
+        errorData.error?.message || `HTTP ${response.status}: ${response.statusText}`;
       throw new Error(t(errorMessageKey, errorMessage));
     }
 
@@ -131,9 +118,7 @@ async function streamChatCompletion(
           }
 
           if (parsed.error) {
-            throw new Error(
-              t(errorMessageKey, parsed.error.message || 'Unknown API error'),
-            );
+            throw new Error(t(errorMessageKey, parsed.error.message || 'Unknown API error'));
           }
 
           const choice = parsed.choices?.[0];
@@ -152,12 +137,8 @@ async function streamChatCompletion(
       reader.releaseLock();
     }
   } catch (error) {
-    if (
-      isAbortError(error) &&
-      idleController.signal.aborted &&
-      !signal.aborted
-    ) {
-      throw new Error(t('streamTimeoutError'));
+    if (isAbortError(error) && idleController.signal.aborted && !signal.aborted) {
+      throw new Error(t('streamTimeoutError'), { cause: error });
     }
     throw error;
   } finally {
@@ -253,8 +234,7 @@ export async function checkApiKey(apiKey: string): Promise<void> {
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
     const errorMessage =
-      errorData.error?.message ||
-      `HTTP ${response.status}: ${response.statusText}`;
+      errorData.error?.message || `HTTP ${response.status}: ${response.statusText}`;
     throw new Error(errorMessage);
   }
 }

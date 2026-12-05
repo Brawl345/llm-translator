@@ -5,11 +5,7 @@ import { requestContext, state } from './store';
 
 <template>
   <section class="context">
-    <button
-      v-if="!state.contextRequested"
-      class="context-btn"
-      @click="requestContext"
-    >
+    <button v-if="!state.contextRequested" class="context-btn" @click="requestContext">
       <svg
         width="15"
         height="15"
@@ -29,16 +25,12 @@ import { requestContext, state } from './store';
 
     <template v-else>
       <h3 class="context-heading">{{ t('additionalContextLabel') }}</h3>
-      <div
-        v-if="state.isContextStreaming && !state.contextText"
-        class="loading"
-      >
+      <div v-if="state.isContextStreaming && !state.contextText" class="loading">
         <span class="spinner" />
         {{ t('gettingContextStatus') }}
       </div>
       <div v-else class="context-text">
-        {{ state.contextText
-        }}<span v-if="state.isContextStreaming" class="caret" />
+        {{ state.contextText }}<span v-if="state.isContextStreaming" class="caret" />
       </div>
     </template>
   </section>

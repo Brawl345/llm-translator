@@ -9,10 +9,7 @@
   --text-muted: light-dark(#5f7077, #93a3aa);
   --accent: light-dark(#0e7e93, #4cbdd1);
   --accent-hover: light-dark(#0b6879, #6acbdc);
-  --accent-soft: light-dark(
-    rgba(14, 126, 147, 0.1),
-    rgba(76, 189, 209, 0.14)
-  );
+  --accent-soft: light-dark(rgba(14, 126, 147, 0.1), rgba(76, 189, 209, 0.14));
   --on-accent: light-dark(#ffffff, #06272e);
   --danger: light-dark(#d92d20, #ff6b5e);
   --danger-soft: light-dark(rgba(217, 45, 32, 0.1), rgba(255, 107, 94, 0.12));
@@ -24,8 +21,8 @@
   --radius: 14px;
   --radius-sm: 8px;
   --font-body:
-    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Cantarell,
-    'Helvetica Neue', sans-serif;
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Cantarell, 'Helvetica Neue',
+    sans-serif;
 }
 
 :root[data-theme='light'] {

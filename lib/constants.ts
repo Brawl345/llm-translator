@@ -25,12 +25,7 @@ export const SUPPORTED_MODELS: SupportedModel[] = [
   'gpt-5.4-nano',
 ];
 
-export const REASONING_EFFORTS: ReasoningEffort[] = [
-  'none',
-  'low',
-  'medium',
-  'high',
-];
+export const REASONING_EFFORTS: ReasoningEffort[] = ['none', 'low', 'medium', 'high'];
 
 export type ThemePreference = 'auto' | 'light' | 'dark';
 
@@ -78,10 +73,7 @@ export const MAX_OUTPUT_TOKENS = 32_768;
 export const CONTEXT_MENU_ID = 'translate-text';
 
 export function isSupportedModel(value: unknown): value is SupportedModel {
-  return (
-    typeof value === 'string' &&
-    SUPPORTED_MODELS.includes(value as SupportedModel)
-  );
+  return typeof value === 'string' && SUPPORTED_MODELS.includes(value as SupportedModel);
 }
 
 export function isModelSelection(value: unknown): value is ModelSelection {
@@ -89,15 +81,9 @@ export function isModelSelection(value: unknown): value is ModelSelection {
 }
 
 export function isReasoningEffort(value: unknown): value is ReasoningEffort {
-  return (
-    typeof value === 'string' &&
-    REASONING_EFFORTS.includes(value as ReasoningEffort)
-  );
+  return typeof value === 'string' && REASONING_EFFORTS.includes(value as ReasoningEffort);
 }
 
 export function isThemePreference(value: unknown): value is ThemePreference {
-  return (
-    typeof value === 'string' &&
-    THEME_PREFERENCES.includes(value as ThemePreference)
-  );
+  return typeof value === 'string' && THEME_PREFERENCES.includes(value as ThemePreference);
 }

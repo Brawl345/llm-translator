@@ -64,11 +64,7 @@ export function restore(): void {
 }
 
 export async function requestContext(): Promise<void> {
-  if (
-    !state.hasTranslation ||
-    state.isContextStreaming ||
-    state.requestId === null
-  ) {
+  if (!state.hasTranslation || state.isContextStreaming || state.requestId === null) {
     return;
   }
 
@@ -91,8 +87,7 @@ export async function requestContext(): Promise<void> {
 export function handleMessage(message: ContentMessage): void {
   switch (message.type) {
     case 'SHOW_MODAL': {
-      const { requestId, originalText, model, error, isStreaming } =
-        message.payload;
+      const { requestId, originalText, model, error, isStreaming } = message.payload;
       resetContent();
       state.requestId = requestId;
       state.visible = true;

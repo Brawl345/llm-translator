@@ -39,9 +39,7 @@ const theme = ref<ThemePreference>(DEFAULT_THEME);
 
 const checking = ref(false);
 const keyValid = ref(false);
-const keyMessage = ref<{ text: string; kind: 'success' | 'error' } | null>(
-  null,
-);
+const keyMessage = ref<{ text: string; kind: 'success' | 'error' } | null>(null);
 const showMigration = ref(false);
 
 type SavedField = 'model' | 'reasoning' | 'language' | 'theme';
@@ -112,9 +110,7 @@ async function persistReasoning(): Promise<void> {
 }
 
 async function persistLanguage(): Promise<void> {
-  const value = isCustom.value
-    ? customLanguage.value.trim()
-    : languageSelection.value;
+  const value = isCustom.value ? customLanguage.value.trim() : languageSelection.value;
   if (value) {
     await targetLanguageItem.setValue(value);
     flashSaved('language');
@@ -219,20 +215,11 @@ onMounted(async () => {
           </button>
         </div>
 
-        <p
-          v-if="keyMessage"
-          class="key-message"
-          :class="keyMessage.kind"
-        >
+        <p v-if="keyMessage" class="key-message" :class="keyMessage.kind">
           {{ keyMessage.text }}
         </p>
 
-        <a
-          class="link"
-          href="https://platform.openai.com/api-keys"
-          target="_blank"
-          rel="noopener"
-        >
+        <a class="link" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">
           {{ t('getApiKeyLink') }}
         </a>
       </section>
@@ -243,9 +230,7 @@ onMounted(async () => {
         <div class="label-row">
           <label for="model">{{ t('modelLabel') }}</label>
           <transition name="fade">
-            <span v-if="savedField === 'model'" class="saved">
-              ✓ {{ t('savedStatus') }}
-            </span>
+            <span v-if="savedField === 'model'" class="saved"> ✓ {{ t('savedStatus') }} </span>
           </transition>
         </div>
         <select id="model" v-model="model" @change="persistModel">
@@ -273,16 +258,10 @@ onMounted(async () => {
         <div class="label-row">
           <label for="reasoning">{{ t('reasoningEffortLabel') }}</label>
           <transition name="fade">
-            <span v-if="savedField === 'reasoning'" class="saved">
-              ✓ {{ t('savedStatus') }}
-            </span>
+            <span v-if="savedField === 'reasoning'" class="saved"> ✓ {{ t('savedStatus') }} </span>
           </transition>
         </div>
-        <select
-          id="reasoning"
-          v-model="reasoningEffort"
-          @change="persistReasoning"
-        >
+        <select id="reasoning" v-model="reasoningEffort" @change="persistReasoning">
           <option v-for="e in REASONING_EFFORTS" :key="e" :value="e">
             {{ t(REASONING_EFFORT_LABELS[e]) }}
           </option>
@@ -295,30 +274,18 @@ onMounted(async () => {
         <div class="label-row">
           <label for="language">{{ t('targetLanguageLabel') }}</label>
           <transition name="fade">
-            <span v-if="savedField === 'language'" class="saved">
-              ✓ {{ t('savedStatus') }}
-            </span>
+            <span v-if="savedField === 'language'" class="saved"> ✓ {{ t('savedStatus') }} </span>
           </transition>
         </div>
-        <select
-          id="language"
-          v-model="languageSelection"
-          @change="persistLanguage"
-        >
-          <option
-            v-for="lang in PREDEFINED_LANGUAGES"
-            :key="lang.value"
-            :value="lang.value"
-          >
+        <select id="language" v-model="languageSelection" @change="persistLanguage">
+          <option v-for="lang in PREDEFINED_LANGUAGES" :key="lang.value" :value="lang.value">
             {{ t(lang.messageKey) }}
           </option>
           <option value="other">{{ t('otherLanguage') }}</option>
         </select>
 
         <template v-if="isCustom">
-          <label for="customLanguage">{{
-            t('customTargetLanguageLabel')
-          }}</label>
+          <label for="customLanguage">{{ t('customTargetLanguageLabel') }}</label>
           <input
             id="customLanguage"
             v-model="customLanguage"
@@ -336,9 +303,7 @@ onMounted(async () => {
         <div class="label-row">
           <label for="theme">{{ t('themeLabel') }}</label>
           <transition name="fade">
-            <span v-if="savedField === 'theme'" class="saved">
-              ✓ {{ t('savedStatus') }}
-            </span>
+            <span v-if="savedField === 'theme'" class="saved"> ✓ {{ t('savedStatus') }} </span>
           </transition>
         </div>
         <select id="theme" v-model="theme" @change="persistTheme">

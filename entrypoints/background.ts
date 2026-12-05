@@ -10,16 +10,8 @@ import type {
   TranslationError,
   TranslationStreamMessage,
 } from '../lib/messages';
-import {
-  getAdditionalContextStream,
-  isAbortError,
-  translateTextStream,
-} from '../lib/openai';
-import {
-  getSettings,
-  migrateSettings,
-  showMigrationNoticeItem,
-} from '../lib/settings';
+import { getAdditionalContextStream, isAbortError, translateTextStream } from '../lib/openai';
+import { getSettings, migrateSettings, showMigrationNoticeItem } from '../lib/settings';
 
 let requestCounter = 0;
 
@@ -90,10 +82,7 @@ async function sendContextChunk(
   await browser.tabs.sendMessage(tabId, message);
 }
 
-async function handleTranslation(
-  selectedText: string,
-  tabId: number,
-): Promise<void> {
+async function handleTranslation(selectedText: string, tabId: number): Promise<void> {
   const requestId = ++requestCounter;
   const controller = beginStream(tabId);
   const settings = await getSettings();
@@ -113,8 +102,7 @@ async function handleTranslation(
     await translateTextStream(
       settings,
       selectedText,
-      (chunk, isComplete) =>
-        sendTranslationChunk(tabId, requestId, chunk, isComplete),
+      (chunk, isComplete) => sendTranslationChunk(tabId, requestId, chunk, isComplete),
       controller.signal,
     );
   } catch (error) {
@@ -122,8 +110,7 @@ async function handleTranslation(
       await showTranslationModal(tabId, requestId, selectedText, {
         model: settings.model,
         error: {
-          message:
-            error instanceof Error ? error.message : 'Translation failed',
+          message: error instanceof Error ? error.message : 'Translation failed',
         },
       }).catch(() => {});
     }
@@ -145,17 +132,13 @@ async function handleAdditionalContext(
       settings,
       originalText,
       translatedText,
-      (chunk, isComplete) =>
-        sendContextChunk(tabId, requestId, chunk, isComplete),
+      (chunk, isComplete) => sendContextChunk(tabId, requestId, chunk, isComplete),
       controller.signal,
     );
   } catch (error) {
     if (!isAbortError(error)) {
       await sendContextChunk(tabId, requestId, '', true, {
-        message:
-          error instanceof Error
-            ? error.message
-            : 'Failed to get additional context',
+        message: error instanceof Error ? error.message : 'Failed to get additional context',
       }).catch(() => {});
     }
   } finally {
@@ -195,17 +178,12 @@ export default defineBackground(() => {
   });
 
   browser.contextMenus.onClicked.addListener(async (info, tab) => {
-    if (
-      info.menuItemId !== CONTEXT_MENU_ID ||
-      !info.selectionText ||
-      !tab?.id
-    ) {
+    if (info.menuItemId !== CONTEXT_MENU_ID || !info.selectionText || !tab?.id) {
       return;
     }
     // info.selectionText collapses line breaks; prefer the live selection.
     const selectedText =
-      (await getTabSelection(tab.id).catch(() => '')) ||
-      info.selectionText.trim();
+      (await getTabSelection(tab.id).catch(() => '')) || info.selectionText.trim();
     if (!selectedText) return;
     await handleTranslation(selectedText, tab.id);
   });
@@ -227,10 +205,7 @@ export default defineBackground(() => {
     } catch (error) {
       await showTranslationModal(tabId, ++requestCounter, '', {
         error: {
-          message:
-            error instanceof Error
-              ? error.message
-              : 'Failed to get selected text',
+          message: error instanceof Error ? error.message : 'Failed to get selected text',
         },
       }).catch(() => {});
     }

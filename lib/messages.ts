@@ -46,14 +46,9 @@ export interface AbortRequestMessage {
 }
 
 /** Messages the background sends to the content script. */
-export type ContentMessage =
-  | ShowModalMessage
-  | TranslationStreamMessage
-  | ContextStreamMessage;
+export type ContentMessage = ShowModalMessage | TranslationStreamMessage | ContextStreamMessage;
 
 /** Messages the content script sends to the background. */
-export type BackgroundMessage =
-  | GetAdditionalContextMessage
-  | AbortRequestMessage;
+export type BackgroundMessage = GetAdditionalContextMessage | AbortRequestMessage;
 
 export type RuntimeMessage = ContentMessage | BackgroundMessage;

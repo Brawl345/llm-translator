@@ -26,12 +26,7 @@ async function copy(): Promise<void> {
 </script>
 
 <template>
-  <button
-    class="copy"
-    :class="{ copied, failed }"
-    :title="t('copyButtonLabel')"
-    @click="copy"
-  >
+  <button class="copy" :class="{ copied, failed }" :title="t('copyButtonLabel')" @click="copy">
     <svg
       v-if="!copied"
       width="15"
@@ -60,11 +55,7 @@ async function copy(): Promise<void> {
       <polyline points="20 6 9 17 4 12" />
     </svg>
     <span>{{
-      copied
-        ? t('copiedStatus')
-        : failed
-          ? t('copyFailedStatus')
-          : t('copyButtonLabel')
+      copied ? t('copiedStatus') : failed ? t('copyFailedStatus') : t('copyButtonLabel')
     }}</span>
   </button>
 </template>

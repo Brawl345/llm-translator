@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import {
-  DEFAULT_THEME,
-  isThemePreference,
-  type ThemePreference,
-} from '../lib/constants';
+import { DEFAULT_THEME, isThemePreference, type ThemePreference } from '../lib/constants';
 import { t } from '../lib/i18n';
 import { themeItem } from '../lib/settings';
 import ContextSection from './ContextSection.vue';
@@ -64,11 +60,7 @@ onBeforeUnmount(() => {
     </button>
 
     <transition name="modal" appear>
-      <div
-        v-if="state.visible && !state.minimized"
-        class="overlay"
-        @click.self="close"
-      >
+      <div v-if="state.visible && !state.minimized" class="overlay" @click.self="close">
         <div
           ref="containerRef"
           class="container"
@@ -80,11 +72,7 @@ onBeforeUnmount(() => {
           <header class="head">
             <h2 class="title">{{ t('modalTitle') }}</h2>
             <div class="head-actions">
-              <button
-                class="icon-btn"
-                :title="t('minimizeButtonLabel')"
-                @click="minimize"
-              >
+              <button class="icon-btn" :title="t('minimizeButtonLabel')" @click="minimize">
                 <svg
                   width="18"
                   height="18"
@@ -97,11 +85,7 @@ onBeforeUnmount(() => {
                   <line x1="5" y1="12" x2="19" y2="12" />
                 </svg>
               </button>
-              <button
-                class="icon-btn"
-                :title="t('closeButtonLabel')"
-                @click="close"
-              >
+              <button class="icon-btn" :title="t('closeButtonLabel')" @click="close">
                 <svg
                   width="18"
                   height="18"
@@ -119,29 +103,19 @@ onBeforeUnmount(() => {
           </header>
 
           <div class="content">
-            <OriginalSection
-              v-if="state.originalText"
-              :text="state.originalText"
-            />
+            <OriginalSection v-if="state.originalText" :text="state.originalText" />
 
             <section class="block">
               <div v-if="state.error" class="error">{{ state.error }}</div>
-              <div
-                v-else-if="!state.translation && state.isStreaming"
-                class="loading"
-              >
+              <div v-else-if="!state.translation && state.isStreaming" class="loading">
                 <span class="spinner" />
                 {{ t('translatingStatus') }}
               </div>
               <template v-else>
                 <div class="translation">
-                  {{ state.translation
-                  }}<span v-if="state.isStreaming" class="caret" />
+                  {{ state.translation }}<span v-if="state.isStreaming" class="caret" />
                 </div>
-                <div
-                  v-if="state.hasTranslation && state.translation"
-                  class="block-actions"
-                >
+                <div v-if="state.hasTranslation && state.translation" class="block-actions">
                   <CopyButton :text="state.translation" />
                 </div>
               </template>
@@ -152,9 +126,7 @@ onBeforeUnmount(() => {
 
           <footer class="foot">
             <span>{{ t('disclaimerText') }}</span>
-            <span v-if="state.model" class="foot-model">{{
-              state.model
-            }}</span>
+            <span v-if="state.model" class="foot-model">{{ state.model }}</span>
           </footer>
         </div>
       </div>
@@ -167,8 +139,8 @@ onBeforeUnmount(() => {
   --radius: 14px;
   --radius-sm: 8px;
   --font-body:
-    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Cantarell,
-    'Helvetica Neue', sans-serif;
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Cantarell, 'Helvetica Neue',
+    sans-serif;
   font-family: var(--font-body);
 }
 
@@ -195,14 +167,8 @@ body {
   --text: light-dark(#15191b, #eef3f4);
   --text-muted: light-dark(#5f7077, #93a3aa);
   --accent: light-dark(#0e7e93, #4cbdd1);
-  --accent-soft: light-dark(
-    rgba(14, 126, 147, 0.1),
-    rgba(76, 189, 209, 0.14)
-  );
-  --accent-soft-hover: light-dark(
-    rgba(14, 126, 147, 0.18),
-    rgba(76, 189, 209, 0.24)
-  );
+  --accent-soft: light-dark(rgba(14, 126, 147, 0.1), rgba(76, 189, 209, 0.14));
+  --accent-soft-hover: light-dark(rgba(14, 126, 147, 0.18), rgba(76, 189, 209, 0.24));
   --danger: light-dark(#d92d20, #ff6b5e);
   --danger-soft: light-dark(rgba(217, 45, 32, 0.1), rgba(255, 107, 94, 0.12));
   --online: light-dark(#1f9d55, #34c759);

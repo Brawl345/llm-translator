@@ -31,9 +31,7 @@ export default defineConfig({
       },
       permissions: ['contextMenus', 'storage', 'activeTab', 'scripting'],
       host_permissions: ['https://api.openai.com/*'],
-      ...(updates && browser === 'chrome'
-        ? { update_url: `${updateBase}/updates.xml` }
-        : {}),
+      ...(updates && browser === 'chrome' ? { update_url: `${updateBase}/updates.xml` } : {}),
       browser_specific_settings: {
         gecko: {
           id: 'llm-translator@brawl345.github.com',
@@ -41,9 +39,7 @@ export default defineConfig({
           data_collection_permissions: {
             required: ['authenticationInfo', 'websiteContent'],
           },
-          ...(updates && browser === 'firefox'
-            ? { update_url: `${updateBase}/updates.json` }
-            : {}),
+          ...(updates && browser === 'firefox' ? { update_url: `${updateBase}/updates.json` } : {}),
         },
       },
     };
